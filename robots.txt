@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ringoa1324-cpu.github.io/ai-news-matome/sitemap.xml
