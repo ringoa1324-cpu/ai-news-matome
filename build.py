@@ -13,32 +13,53 @@ ADSENSE_SLOT = ""    # e.g. "1234567890"
 SITE_URL = "https://ringoa1324-cpu.github.io/ai-news-matome/"
 
 CSS = """
-:root{color-scheme:light dark;--bg:#f6f7fb;--card:#fff;--text:#17202b;--muted:#5b6b7c;--accent:#2563eb;--line:#e2e8f0}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1320;--card:#162033;--text:#edf2f8;--muted:#a7b4c4;--accent:#7aa7ff;--line:#26334d}}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
-header{background:linear-gradient(135deg,#0f2a5c,#2563eb);color:#fff;padding:44px 20px 34px}
-.wrap{max-width:880px;margin:0 auto;padding:0 18px}
-header h1{margin:0 0 6px;font-size:clamp(28px,6vw,44px);letter-spacing:.02em}
-header p{margin:0;opacity:.92}.meta{margin-top:14px;font-size:14px;opacity:.85}
-main{padding:26px 0 50px}.intro{font-size:17px;margin:0 0 20px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-input[type=search]{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font-size:16px}
-button{padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);cursor:pointer}
-button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 4px 18px rgba(15,42,92,.06)}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;margin-right:8px}
-.date{color:var(--muted);font-size:13px}.card h2{font-size:21px;line-height:1.45;margin:10px 0 8px}
-.why{background:var(--bg);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0}
-.source{font-size:14px}.source a{color:var(--accent)}
-.ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:13px;margin:22px 0;background:var(--card)}
-footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
-footer a{color:var(--accent);margin-right:16px}
+:root{color-scheme:light dark;--bg:#faf9f6;--paper:#fffdf9;--text:#1c1b18;--muted:#6f6a61;--accent:#b3402a;--line:#e3ded3;--soft:#f1ede3}
+@media(prefers-color-scheme:dark){:root{--bg:#171613;--paper:#1e1c19;--text:#f0ece3;--muted:#a89f91;--accent:#e07856;--line:#38332c;--soft:#26231f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{padding:26px 0 0}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:3px double var(--text);padding-bottom:14px;font-size:13px;letter-spacing:.14em;color:var(--muted)}
+.masthead b{color:var(--accent);font-weight:700}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:44px 0 30px;border-bottom:1px solid var(--line)}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif;font-weight:600;font-size:clamp(40px,8vw,76px);line-height:1.12;letter-spacing:.01em;margin:0}
+.hero p{margin:16px 0 0;font-size:17px;color:var(--muted);max-width:34em}
+.edition{text-align:right;font-family:Georgia,serif}
+.edition .day{font-size:56px;line-height:1;display:block}
+.edition span{color:var(--muted);font-size:13px;letter-spacing:.12em}
+main{padding:30px 0 60px}
+.intro{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;line-height:1.9;max-width:38em;margin:0 0 8px}
+.controls{display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin:26px 0 6px;padding-bottom:0}
+input[type=search]{flex:1;min-width:180px;border:0;background:transparent;color:var(--text);font-size:15px;padding:10px 2px;outline:none}
+input[type=search]::placeholder{color:var(--muted)}
+button{border:0;background:transparent;color:var(--muted);font-size:14px;padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+button:hover{color:var(--text)}button.active{color:var(--text);font-weight:700;border-bottom-color:var(--accent)}
+#list{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.card{border-top:1px solid var(--line);padding:28px 0 30px}
+.card.featured{grid-column:1/-1;padding-top:34px}
+.num{font-family:Georgia,serif;color:var(--accent);font-size:15px;margin-right:14px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+.date{color:var(--muted);font-size:13px;margin-left:10px}
+.card h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:23px;line-height:1.5;margin:12px 0 10px}
+.card.featured h2{font-size:clamp(28px,4.5vw,40px);max-width:22em}
+.card p{margin:0 0 12px;color:color-mix(in srgb,var(--text) 88%,var(--muted))}
+.card.featured p{font-size:17px;max-width:46em}
+.why{background:var(--soft);padding:14px 18px;font-size:14.5px}
+.why strong{display:block;font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:4px}
+.source{font-size:13.5px;color:var(--muted)}
+.source a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px}
+.ad{grid-column:1/-1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.2em;margin:10px 0}
+footer{border-top:3px double var(--text);padding:26px 0 44px;color:var(--muted);font-size:14px}
+footer a{color:var(--text);margin-right:18px;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.page h1{font-size:clamp(32px,6vw,52px)}
+.page main{max-width:760px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.edition{text-align:left}.edition .day{display:inline;font-size:34px;margin-right:8px}#list{grid-template-columns:1fr}.controls{overflow-x:auto;flex-wrap:nowrap}button{white-space:nowrap}}
 """
 
 def ad_slot(label):
     if ADSENSE_CLIENT and ADSENSE_SLOT:
         return f'''<div class="ad"><div>広告</div><ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_CLIENT}" data-ad-slot="{ADSENSE_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>'''
-    return f'<div class="ad">広告枠（{label}）<br>AdSense審査通過後にここへ広告が表示されます</div>'
+    return '<div class="ad">PR</div>'
 
 def head(title, desc):
     adsense = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>' if ADSENSE_CLIENT else "<!-- AdSense: approval code goes here (set ADSENSE_CLIENT in build.py) -->"
@@ -62,17 +83,20 @@ def main():
     for idx, item in enumerate(data["items"]):
         if idx == 3:
             cards.append(ad_slot("記事中"))
-        cards.append(f"""<article class="card" data-category="{html.escape(item['category'])}" data-text="{html.escape(item['title'] + item['summary'])}">
-<span class="tag">{html.escape(item['category'])}</span><span class="date">{html.escape(item['date'])}</span>
+        cards.append(f"""<article class="card{' featured' if idx==0 else ''}" data-category="{html.escape(item['category'])}" data-text="{html.escape(item['title'] + item['summary'])}">
+<span class="num">{idx+1:02d}</span><span class="tag">{html.escape(item['category'])}</span><span class="date">{html.escape(item['date'])}</span>
 <h2>{html.escape(item['title'])}</h2><p>{html.escape(item['summary'])}</p>
-<p class="why"><strong>なぜ重要か：</strong>{html.escape(item['why'])}</p>
+<p class="why"><strong>なぜ重要か</strong>{html.escape(item['why'])}</p>
 <p class="source">出典：<a href="{html.escape(item['source_url'])}" target="_blank" rel="noopener noreferrer">{html.escape(item['source_name'])}</a></p>
 </article>""")
     buttons = "".join(f'<button data-cat="{html.escape(c)}" class="{"active" if c=="すべて" else ""}">{html.escape(c)}</button>' for c in cats)
     page = head(f"{data['site_title']} | {data['edition_date']}", data["tagline"]) + f"""
-<body><header><div class="wrap"><h1>{html.escape(data['site_title'])}</h1>
-<p>{html.escape(data['tagline'])}</p>
-<p class="meta">{html.escape(data['edition_date'])}版 ／ 最終更新 {html.escape(data['updated_at'][:16].replace('T',' '))} JST</p></div></header>
+<body><header><div class="wrap">
+<div class="masthead"><span><b>●</b> DAILY BRIEFING</span><span>毎日0時更新</span></div>
+<div class="hero"><div><h1>{html.escape(data['site_title'])}</h1>
+<p>{html.escape(data['tagline'])}</p></div>
+<div class="edition"><span class="day">{html.escape(data['edition_date'][8:10])}</span><span>{html.escape(data['edition_date'][:7].replace('-',' / '))} EDITION</span></div></div>
+</div></header>
 <main><div class="wrap"><p class="intro">{html.escape(data['intro'])}</p>
 {ad_slot("上部")}
 <div class="controls"><input type="search" id="q" placeholder="キーワードで探す">{buttons}</div>
@@ -90,7 +114,7 @@ document.querySelectorAll('button[data-cat]').forEach(x=>x.classList.toggle('act
     (ROOT / "index.html").write_text(page, encoding="utf-8")
 
     about = head("このサイトについて | AIニュースまとめ", "AIニュースまとめの運営方針") + """
-<body><header><div class="wrap"><h1>このサイトについて</h1></div></header>
+<body class="page"><header><div class="wrap"><div class="masthead"><span><b>●</b> AIニュースまとめ</span><span>ABOUT</span></div><div class="hero"><h1>このサイトについて</h1></div></div></header>
 <main><div class="wrap">
 <p>「AIニュースまとめ」は、AIに関する主要な発表・報道を毎日0時（日本時間）に更新し、短い要約と「なぜ重要か」、出典リンクを添えて紹介する個人運営サイトです。</p>
 <h2>編集方針</h2>
@@ -104,7 +128,7 @@ document.querySelectorAll('button[data-cat]').forEach(x=>x.classList.toggle('act
     (ROOT / "about.html").write_text(about, encoding="utf-8")
 
     privacy = head("プライバシーポリシー | AIニュースまとめ", "AIニュースまとめのプライバシーポリシー") + """
-<body><header><div class="wrap"><h1>プライバシーポリシー</h1></div></header>
+<body class="page"><header><div class="wrap"><div class="masthead"><span><b>●</b> AIニュースまとめ</span><span>PRIVACY</span></div><div class="hero"><h1>プライバシーポリシー</h1></div></div></header>
 <main><div class="wrap">
 <h2>広告について</h2>
 <p>当サイトでは、第三者配信の広告サービス（Google AdSense等）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため、Cookie等を使用することがあります。Cookieを無効にする方法やGoogleの広告に関する詳細は、Googleのポリシーと規約をご確認ください。</p>
