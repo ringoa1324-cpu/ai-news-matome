@@ -53,7 +53,22 @@ footer a{color:var(--text);margin-right:18px;text-decoration:none}
 footer a:hover{text-decoration:underline}
 .page h1{font-size:clamp(32px,6vw,52px)}
 .page main{max-width:760px}
-@media(max-width:720px){.hero{grid-template-columns:1fr}.edition{text-align:left}.edition .day{display:inline;font-size:34px;margin-right:8px}#list{grid-template-columns:1fr}.controls{overflow-x:auto;flex-wrap:nowrap}button{white-space:nowrap}}
+.compare-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:24px 0}
+.compare-controls label{font-size:12px;letter-spacing:.16em;color:var(--muted);display:block;margin-bottom:6px}
+select{font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--text)}
+.vs{font-family:Georgia,serif;font-style:italic;color:var(--accent);font-size:20px;padding-bottom:8px}
+.diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:8px 0 30px}
+.diff div{background:var(--paper);padding:16px 18px}
+.diff b{display:block;font-family:Georgia,serif;font-size:26px;font-weight:500}
+.diff span{font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.col h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;margin:0 0 4px}
+.col .intro{font-size:16px}
+.archive-list{list-style:none;padding:0}
+.archive-list li{border-top:1px solid var(--line);padding:18px 0;display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.archive-list .d{font-family:Georgia,serif;font-size:22px}
+.archive-list a{color:var(--text)}
+@media(max-width:720px){.columns{grid-template-columns:1fr}{.hero{grid-template-columns:1fr}.edition{text-align:left}.edition .day{display:inline;font-size:34px;margin-right:8px}#list{grid-template-columns:1fr}.controls{overflow-x:auto;flex-wrap:nowrap}button{white-space:nowrap}}
 """
 
 def ad_slot(label):
@@ -72,7 +87,7 @@ def head(title, desc):
 
 def footer():
     return """<footer><div class="wrap">
-<a href="./">トップ</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a>
+<a href="./">トップ</a><a href="compare.html">昔と今を比較</a><a href="archive.html">過去の版</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a>
 <p>各記事の要約は当サイトが独自に作成しています。正確な内容は出典リンク先でご確認ください。</p>
 </div></footer></body></html>"""
 
@@ -92,7 +107,7 @@ def main():
     buttons = "".join(f'<button data-cat="{html.escape(c)}" class="{"active" if c=="すべて" else ""}">{html.escape(c)}</button>' for c in cats)
     page = head(f"{data['site_title']} | {data['edition_date']}", data["tagline"]) + f"""
 <body><header><div class="wrap">
-<div class="masthead"><span><b>●</b> DAILY BRIEFING</span><span>毎日0時更新</span></div>
+<div class="masthead"><span><b>●</b> DAILY BRIEFING</span><span>毎日0時更新 ／ <a href="compare.html" style="color:inherit">昔と今を比較</a></span></div>
 <div class="hero"><div><h1>{html.escape(data['site_title'])}</h1>
 <p>{html.escape(data['tagline'])}</p></div>
 <div class="edition"><span class="day">{html.escape(data['edition_date'][8:10])}</span><span>{html.escape(data['edition_date'][:7].replace('-',' / '))} EDITION</span></div></div>
@@ -141,9 +156,79 @@ document.querySelectorAll('button[data-cat]').forEach(x=>x.classList.toggle('act
 </div></main>""" + footer()
     (ROOT / "privacy.html").write_text(privacy, encoding="utf-8")
 
+
+    # --- archive & compare ---
+    editions_dir = ROOT / "data/editions"
+    editions_dir.mkdir(parents=True, exist_ok=True)
+    (editions_dir / f"{data['edition_date']}.json").write_text(
+        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    editions = []
+    for f in sorted(editions_dir.glob("*.json")):
+        try:
+            editions.append(json.loads(f.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+    editions.sort(key=lambda e: e["edition_date"])
+
+    rows = "".join(
+        f'<li><span class="d">{html.escape(e["edition_date"])}</span>'
+        f'<span>{len(e["items"])}件</span><span>{html.escape(e["intro"][:60])}…</span>'
+        f'<a href="compare.html?now={html.escape(e["edition_date"])}">この版を今として比較</a></li>'
+        for e in reversed(editions))
+    archive = head("過去の版 | AIニュースまとめ", "AIニュースまとめの過去の版一覧") + f"""
+<body class="page"><header><div class="wrap"><div class="masthead"><span><b>●</b> AIニュースまとめ</span><span>ARCHIVE</span></div>
+<div class="hero"><h1>過去の版</h1></div></div></header>
+<main><div class="wrap"><ul class="archive-list">{rows}</ul>
+<p><a href="compare.html">昔と今を並べて比較する →</a></p></div></main>""" + footer()
+    (ROOT / "archive.html").write_text(archive, encoding="utf-8")
+
+    editions_json = json.dumps(editions, ensure_ascii=False).replace("</", "<\\/")
+    compare = head("昔と今を比較 | AIニュースまとめ", "AIニュースの昔の版と今の版を並べて比較できます") + f"""
+<body><header><div class="wrap"><div class="masthead"><span><b>●</b> AIニュースまとめ</span><span>COMPARE</span></div>
+<div class="hero"><div><h1>昔と今を比較</h1>
+<p>日付を選ぶと、その頃の話題と今の話題を並べて見られます。何が新しくなり、何が続いているか。</p></div></div>
+</div></header>
+<main><div class="wrap">
+<div class="compare-controls">
+<div><label>昔</label><select id="then"></select></div><div class="vs">vs</div>
+<div><label>今</label><select id="now"></select></div></div>
+<div class="diff" id="diff"></div>
+<div class="columns"><section class="col" id="col-then"></section><section class="col" id="col-now"></section></div>
+</div></main>
+<script>
+const EDITIONS={editions_json};
+const thenSel=document.getElementById('then'),nowSel=document.getElementById('now');
+EDITIONS.forEach(e=>{{thenSel.add(new Option(e.edition_date+'版',e.edition_date));nowSel.add(new Option(e.edition_date+'版',e.edition_date));}});
+const q=new URLSearchParams(location.search);
+thenSel.value=q.get('then')||EDITIONS[0].edition_date;
+nowSel.value=q.get('now')||EDITIONS[EDITIONS.length-1].edition_date;
+const esc=s=>s.replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+function cats(e){{return [...new Set(e.items.map(i=>i.category))];}}
+function col(e,label){{
+ return '<h3>'+e.edition_date+'版</h3><p class="intro">'+esc(e.intro)+'</p>'+e.items.map((i,n)=>
+ '<article class="card"><span class="num">'+String(n+1).padStart(2,'0')+'</span><span class="tag">'+esc(i.category)+'</span><span class="date">'+esc(i.date)+'</span><h2>'+esc(i.title)+'</h2><p>'+esc(i.summary)+'</p><p class="source">出典：<a href="'+esc(i.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(i.source_name)+'</a></p></article>').join('');
+}}
+function render(){{
+ const a=EDITIONS.find(e=>e.edition_date===thenSel.value),b=EDITIONS.find(e=>e.edition_date===nowSel.value);
+ const days=Math.round((new Date(b.edition_date)-new Date(a.edition_date))/86400000);
+ const newCats=cats(b).filter(c=>!cats(a).includes(c));
+ const goneCats=cats(a).filter(c=>!cats(b).includes(c));
+ document.getElementById('diff').innerHTML=
+  '<div><b>'+days+'日</b><span>あいだの期間</span></div>'+
+  '<div><b>'+a.items.length+' → '+b.items.length+'件</b><span>掲載件数</span></div>'+
+  '<div><b>'+(newCats.join('・')||'なし')+'</b><span>今になって増えた分野</span></div>'+
+  '<div><b>'+(goneCats.join('・')||'なし')+'</b><span>昔だけにあった分野</span></div>';
+ document.getElementById('col-then').innerHTML=col(a,'昔');
+ document.getElementById('col-now').innerHTML=col(b,'今');
+ history.replaceState(null,'','?then='+a.edition_date+'&now='+b.edition_date);
+}}
+thenSel.onchange=render;nowSel.onchange=render;render();
+</script>""" + footer()
+    (ROOT / "compare.html").write_text(compare, encoding="utf-8")
+
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{data['edition_date']}</lastmod></url>\n" for p in ["", "about.html", "privacy.html"])
+        + "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{data['edition_date']}</lastmod></url>\n" for p in ["", "about.html", "privacy.html", "compare.html", "archive.html"])
         + "</urlset>\n", encoding="utf-8")
     print("built", data["edition_date"], len(data["items"]), "items")
 
